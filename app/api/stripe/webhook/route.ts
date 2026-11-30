@@ -719,8 +719,11 @@ const reservationPrioritaire =
         const montantRembourse = (refund.amount / 100).toFixed(2);
         const montantAffiche = `${montantRembourse} €`;
 
-        // Retrouver la réservation liée à ce remboursement
-        const { data: reservation, error: rechercheRefundErreur } =
+               // Retrouver la réservation liée au remboursement
+        let reservation = null;
+
+        // 1. Recherche directe par identifiant de remboursement
+        const { data: reservationDirecte, error: rechercheRefundErreur } =
           await supabaseAdmin
             .from("reservations")
             .select("id, reference, email, nom, stripe_refund_id")
@@ -731,14 +734,39 @@ const reservationPrioritaire =
           throw rechercheRefundErreur;
         }
 
-        // Si la réservation n'est pas encore enregistrée,
-        // Stripe réessaiera grâce à la réponse d'erreur.
+        reservation = reservationDirecte;
+
+        // 2. Si non trouvée, retrouver la session Stripe d'origine
+        if (!reservation && refund.payment_intent) {
+          const sessions = await stripe.checkout.sessions.list({
+            payment_intent: String(refund.payment_intent),
+            limit: 1,
+          });
+
+          const sessionOrigine = sessions.data[0];
+
+          if (sessionOrigine) {
+            const { data: reservationSession, error: rechercheSessionErreur } =
+              await supabaseAdmin
+                .from("reservations")
+                .select("id, reference, email, nom, stripe_refund_id")
+                .eq("stripe_session_id", sessionOrigine.id)
+                .maybeSingle();
+
+            if (rechercheSessionErreur) {
+              throw rechercheSessionErreur;
+            }
+
+            reservation = reservationSession;
+          }
+        }
+
         if (!reservation) {
           throw new Error(
             `Réservation introuvable pour le remboursement ${refund.id}`
           );
         }
-
+        
         // Créer ou retrouver le suivi anti-doublon
         const { data: suiviExistant, error: suiviRechercheErreur } =
           await supabaseAdmin
