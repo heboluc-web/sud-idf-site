@@ -171,24 +171,12 @@ if (name === "depart") {
     if (name === "vehicule") {
 
       const maxPassagers =
-
-        value === "Mercedes Classe V"
-
-          ? 7
-
-          : value === "Range Rover"
-
-            ? 3
-
-            : value === "Mercedes Classe S" ||
-
-              value === "Mercedes-Maybach Classe S" ||
-
-              value === "Mercedes Classe E"
-
-              ? 3
-
-              : 10;
+        value === "Minibus" ? 24 :
+        value === "Mercedes Classe V" ? 7 :
+        value === "Range Rover" || value === "Eco/Berline" ||
+        value === "Mercedes Classe S" ||
+        value === "Mercedes-Maybach Classe S" ||
+        value === "Mercedes Classe E" ? 3 : 10;
 
       setForm((prev) => {
 
@@ -280,12 +268,17 @@ if (name === "depart") {
 
       const nombre = Number(value);
 
+      if (form.vehicule === "Minibus") {
+        setForm((prev) => ({
+          ...prev,
+          bagages: String(Math.max(Number.isFinite(nombre) ? nombre : 0, 0)),
+        }));
+        return;
+      }
+
       const maxBagages = getMaxBagagesPour(
-
         parseInt(form.passagers || "0", 10),
-
         form.vehicule
-
       );
 
       const bagagesCorriges = Math.min(
@@ -754,6 +747,8 @@ const isTrainStation =
 
     const tarifsHoraires: Record<string, number> = {
 
+      "Eco/Berline": 60,
+
       "Mercedes Classe E": 90,
 
       "Mercedes Classe V": 100,
@@ -995,6 +990,11 @@ const trajetParisParis = departEstParis && arriveeEstParis;
        texteTrajet.includes("arenes romaines");
 
 const tarifsJour: Record<string, Record<string, number>> = {
+  "Eco/Berline": {
+    parisParis: 63, parisOrly: 65, parisCDG: 80, cdgOrly: 96,
+    parisLeBourget: 80, parisDisney: 96, parisVersailles: 80,
+    parisBeauvais: 135, parisChantilly: 108,
+  },
   "Mercedes Classe E": {
     parisParis: 90, parisAsterix: 129, parisOrly: 94, parisCDG: 108,
     cdgOrly: 129, parisLeBourget: 108, parisDisney: 108,
@@ -1022,6 +1022,7 @@ const tarifsJour: Record<string, Record<string, number>> = {
   },
 };
         const tarifsKmJour: Record<string, number> = {
+          "Eco/Berline": 1.70,
           "Mercedes Classe E": 2.00,
           "Mercedes Classe V": 2.25,
           "Range Rover": 2.80,
@@ -1030,26 +1031,18 @@ const tarifsJour: Record<string, Record<string, number>> = {
         };
 
         const minimumJour: Record<string, number> = {
-
-          "Mercedes Classe E": 55,
-
-          "Mercedes Classe V": 70,
-
-          "Range Rover": 80,
-
-          "Mercedes Classe S": 90,
-
-          "Mercedes-Maybach Classe S": 120,
-
+          "Eco/Berline": 30,
+          "Mercedes Classe E": 40,
+          "Mercedes Classe V": 55,
+          "Range Rover": 65,
+          "Mercedes Classe S": 75,
+          "Mercedes-Maybach Classe S": 105,
         };
 
-        const tarifsVehicule =
-
-          tarifsJour[form.vehicule] || tarifsJour["Mercedes Classe V"];
-
-        const tarifKmJour = tarifsKmJour[form.vehicule] || 2.8;
-
-        const minimumJourVehicule = minimumJour[form.vehicule] || 70;
+        const tarifsVehicule = tarifsJour[form.vehicule];
+        const tarifKmJour = tarifsKmJour[form.vehicule];
+        const minimumJourVehicule = minimumJour[form.vehicule];
+        if (!tarifsVehicule || !tarifKmJour || !minimumJourVehicule) return null;
 
         const tarifKm = tarifKmJour;
 
@@ -1159,7 +1152,7 @@ if (trajetParisParisApplicable) {
 
   detailsPrix = "Forfait Paris ↔ Chantilly";
 
-} else if (contientParis && contientAsterix) {
+} else if (contientParis && contientAsterix && typeof tarifsVehicule.parisAsterix === "number") {
 
   prixTTC = tarifsVehicule.parisAsterix;
 
@@ -1189,7 +1182,9 @@ if (trajetParisParisApplicable) {
 
   const prixKilometrique = distanceKm * tarifKm;
 
-  prixTTC = Math.max(prixKilometrique, minimum);
+  prixTTC = distanceKm <= 24
+    ? Math.max(prixKilometrique, minimum)
+    : prixKilometrique;
 
   detailsPrix = `${
 
@@ -1205,7 +1200,7 @@ if (trajetParisParisApplicable) {
 
   } — ${distanceKm.toFixed(1)} km × ${tarifKm.toFixed(2).replace(".", ",")} €/km${
 
-    prixKilometrique < minimum
+    distanceKm <= 24 && prixKilometrique < minimum
 
       ? ` — minimum ${minimum} €`
 
@@ -1294,6 +1289,18 @@ if (calculKilometrique && trajetAvecAeroport) {
 
     ].includes(form.service);
 
+    if (form.vehicule === "Minibus") {
+      setForm((prev) => ({
+        ...prev,
+        distance: "",
+        duree: "",
+        prix: "SUR DEVIS PERSONNALISÉ",
+        detailsPrix: "Tarif établi selon le trajet et les besoins de la prestation",
+        tarification: "SUR DEVIS PERSONNALISÉ",
+      }));
+      return;
+    }
+
     if (form.service === "Mise à disposition") {
 
       calculerMiseADispo();
@@ -1354,11 +1361,19 @@ if (calculKilometrique && trajetAvecAeroport) {
 
       const heureCourse = parseInt(form.heure.split(":")[0] || "12", 10);
 
-      const tarifBase =
+      const tarifBase = tarifsSeminaire[form.vehicule]?.[dureeSeminaire];
 
-        tarifsSeminaire[form.vehicule]?.[dureeSeminaire] ??
-
-        (estForfait8h ? 780 : 430);
+      if (typeof tarifBase !== "number") {
+        setForm((prev) => ({
+          ...prev,
+          distance: "",
+          duree: "",
+          prix: "SUR DEVIS PERSONNALISÉ",
+          detailsPrix: "Tarif séminaire sur demande pour ce véhicule",
+          tarification: "SUR DEVIS PERSONNALISÉ",
+        }));
+        return;
+      }
 
       const prixTTC = tarifBase;
 
@@ -1580,9 +1595,11 @@ destinations: [departPourCalcul],
 
   const getMaxPassagers = () => {
 
+  if (form.vehicule === "Minibus") return 24;
+
   if (form.vehicule === "Mercedes Classe V") return 7;
 
-  if (form.vehicule === "Range Rover") return 3;
+  if (form.vehicule === "Range Rover" || form.vehicule === "Eco/Berline") return 3;
 
   if (
 
@@ -1602,7 +1619,9 @@ destinations: [departPourCalcul],
 
   const getMaxBagagesPour = (passagers: number, vehicule: string) => {
 
-    if (vehicule === "Range Rover") return 3;
+    if (vehicule === "Minibus") return Number.POSITIVE_INFINITY;
+
+    if (vehicule === "Range Rover" || vehicule === "Eco/Berline") return 3;
 
     if (
 
@@ -1670,7 +1689,7 @@ const requiredFields = [
   form.email,
   form.vehicule,
   form.passagers,
-  form.bagages,
+  ...(form.vehicule === "Minibus" ? [] : [form.bagages]),
   form.service,
   form.date,
   form.heure,
@@ -2207,6 +2226,8 @@ const reservationData = {
 
             <option value="">Type de véhicule</option>
 
+<option value="Eco/Berline">Eco/Berline</option>
+
             <option>Mercedes Classe V</option>
 
 <option>Range Rover</option>
@@ -2216,6 +2237,8 @@ const reservationData = {
 <option>Mercedes Classe S</option>
 
 <option>Mercedes-Maybach Classe S</option>
+
+<option value="Minibus">Minibus / Sprinter</option>
 
           </select>
 
@@ -2249,15 +2272,15 @@ const reservationData = {
 
             onChange={handleChange}
 
-            required
+            required={form.vehicule !== "Minibus"}
 
             type="number"
 
             min="0"
 
-            max={getMaxBagages()}
+            max={form.vehicule === "Minibus" ? undefined : getMaxBagages()}
 
-            placeholder={`Bagages max ${getMaxBagages()}`}
+            placeholder={form.vehicule === "Minibus" ? "Nombre de bagages (facultatif, sans limite)" : `Bagages max ${getMaxBagages()}`}
 
             className="w-full p-3 bg-neutral-900 rounded-xl border border-amber-500/20"
 
@@ -2267,7 +2290,11 @@ const reservationData = {
 
             <p className="text-xs text-gray-400 -mt-2">
 
-              {form.vehicule === "Range Rover"
+              {form.vehicule === "Minibus"
+                ? "Minibus / Sprinter : jusqu’à 24 passagers. Bagages facultatifs, sans limite prédéfinie."
+                : form.vehicule === "Eco/Berline"
+                  ? "Eco/Berline : maximum 3 passagers et 3 bagages."
+                : form.vehicule === "Range Rover"
 
                 ? "Range Rover : maximum 3 valises."
 
