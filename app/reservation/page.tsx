@@ -991,38 +991,38 @@ const trajetParisParis = departEstParis && arriveeEstParis;
 
 const tarifsJour: Record<string, Record<string, number>> = {
   "Eco/Berline": {
-    parisParis: 63, parisOrly: 65, parisCDG: 80, cdgOrly: 96,
-    parisLeBourget: 80, parisDisney: 96, parisVersailles: 80,
-    parisBeauvais: 135, parisChantilly: 108,
+    parisParis: 80, parisAsterix: 110, parisOrly: 90, parisCDG: 100,
+    cdgOrly: 110, parisLeBourget: 100, parisDisney: 115,
+    parisVersailles: 120, parisBeauvais: 190, parisChantilly: 140,
   },
   "Mercedes Classe E": {
-    parisParis: 90, parisAsterix: 129, parisOrly: 94, parisCDG: 108,
-    cdgOrly: 129, parisLeBourget: 108, parisDisney: 108,
-    parisVersailles: 108, parisBeauvais: 144, parisChantilly: 144,
+    parisParis: 100, parisAsterix: 138, parisOrly: 110, parisCDG: 127,
+    cdgOrly: 152, parisLeBourget: 127, parisDisney: 142,
+    parisVersailles: 141, parisBeauvais: 212, parisChantilly: 169,
   },
   "Mercedes Classe V": {
-    parisParis: 99, parisAsterix: 169, parisOrly: 122, parisCDG: 136,
-    cdgOrly: 166, parisLeBourget: 136, parisDisney: 136,
-    parisVersailles: 136, parisBeauvais: 180, parisChantilly: 180,
+    parisParis: 110, parisAsterix: 163, parisOrly: 120, parisCDG: 138,
+    cdgOrly: 195, parisLeBourget: 138, parisDisney: 169,
+    parisVersailles: 186, parisBeauvais: 225, parisChantilly: 210,
   },
   "Range Rover": {
-    parisParis: 117, parisAsterix: 199, parisOrly: 144, parisCDG: 158,
-    cdgOrly: 187, parisLeBourget: 158, parisDisney: 158,
-    parisVersailles: 158, parisBeauvais: 209, parisChantilly: 209,
+    parisParis: 160, parisAsterix: 225, parisOrly: 179, parisCDG: 205,
+    cdgOrly: 220, parisLeBourget: 200, parisDisney: 220,
+    parisVersailles: 225, parisBeauvais: 297, parisChantilly: 246,
   },
   "Mercedes Classe S": {
-    parisParis: 135, parisAsterix: 219, parisOrly: 129, parisCDG: 144,
-    cdgOrly: 173, parisLeBourget: 166, parisDisney: 144,
-    parisVersailles: 143, parisBeauvais: 202, parisChantilly: 202,
+    parisParis: 150, parisAsterix: 215, parisOrly: 155, parisCDG: 186,
+    cdgOrly: 203, parisLeBourget: 195, parisDisney: 219,
+    parisVersailles: 215, parisBeauvais: 280, parisChantilly: 237,
   },
   "Mercedes-Maybach Classe S": {
-    parisParis: 153, parisAsterix: 269, parisOrly: 180, parisCDG: 201,
-    cdgOrly: 216, parisLeBourget: 216, parisDisney: 201,
-    parisVersailles: 202, parisBeauvais: 253, parisChantilly: 253,
+    parisParis: 170, parisAsterix: 259, parisOrly: 212, parisCDG: 237,
+    cdgOrly: 254, parisLeBourget: 254, parisDisney: 280,
+    parisVersailles: 275, parisBeauvais: 330, parisChantilly: 297,
   },
 };
         const tarifsKmJour: Record<string, number> = {
-          "Eco/Berline": 1.70,
+          "Eco/Berline": 1.80,
           "Mercedes Classe E": 2.00,
           "Mercedes Classe V": 2.25,
           "Range Rover": 2.80,
@@ -2226,17 +2226,17 @@ const reservationData = {
 
             <option value="">Type de véhicule</option>
 
-<option value="Eco/Berline">Eco/Berline</option>
+<option value="Eco/Berline">Economy / Berline</option>
 
-            <option>Mercedes Classe V</option>
+            <option value="Mercedes Classe V">Mercedes Classe V – Van Premium</option>
 
-<option>Range Rover</option>
+<option value="Range Rover">Range Rover – SUV Premium</option>
 
-<option>Mercedes Classe E</option>
+<option value="Mercedes Classe E">Mercedes Classe E – Business</option>
 
-<option>Mercedes Classe S</option>
+<option value="Mercedes Classe S">Mercedes Classe S – Prestige</option>
 
-<option>Mercedes-Maybach Classe S</option>
+<option value="Mercedes-Maybach Classe S">Mercedes-Maybach – Excellence</option>
 
 <option value="Minibus">Minibus / Sprinter</option>
 
