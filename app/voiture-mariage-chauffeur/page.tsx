@@ -47,38 +47,113 @@ export default function VoitureMariageChauffeur() {
         </div>
       </nav>
 
-      <section className="relative overflow-hidden border-b border-amber-500/20 px-6 py-28 md:py-36">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12),transparent_55%)]" />
+      <section className="relative isolate flex min-h-[680px] items-center overflow-hidden border-b border-amber-500/20 bg-black md:min-h-[780px]">
+        {/* Grande image de mariage en arrière-plan, sur toute la largeur */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-cover bg-[center_55%] bg-no-repeat transition-transform duration-[1800ms] ease-out hover:scale-[1.02]"
+          style={{ backgroundImage: "url('/mariage-mercedes-classe-s.webp')" }}
+        />
+        {/* Voile sombre pour conserver une excellente lisibilité du texte */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/30 to-black/5"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-black/25 via-transparent to-black/5"
+        />
 
-        <div className="relative mx-auto max-w-5xl text-center">
-          <p className="mb-6 text-xs uppercase tracking-[0.5em] text-amber-400">
-            Mariage · Élégance · Sérénité
-          </p>
+        <div className="mx-auto w-full max-w-7xl px-6 py-24 md:py-32">
+          <div className="max-w-3xl">
+            <p className="mb-6 text-xs uppercase tracking-[0.45em] text-amber-400 md:text-sm">
+              Mariage · Élégance · Sérénité
+            </p>
+            <h1 className="text-5xl font-light leading-[1.08] tracking-[0.04em] text-white md:text-7xl">
+              Votre mariage,
+              <span className="mt-3 block font-serif italic text-amber-400 md:mt-5">
+                notre élégance
+              </span>
+            </h1>
+            <p className="mt-8 max-w-2xl text-base leading-8 text-white/85 md:text-xl md:leading-9">
+              Une voiture avec chauffeur pour accompagner les mariés et leurs
+              invités avec élégance, ponctualité et discrétion à Paris et en
+              Île-de-France. De la cérémonie à la réception, chaque trajet est
+              organisé selon le déroulement de votre journée.
+            </p>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="/contact"
+                className="inline-flex min-h-14 items-center justify-center rounded-full border border-amber-400 bg-amber-400 px-9 py-4 text-sm font-semibold tracking-[0.14em] text-black transition duration-300 hover:bg-transparent hover:text-amber-300"
+              >
+                DEMANDER UN DEVIS
+              </a>
+              <a
+                href="/reservation"
+                className="inline-flex min-h-14 items-center justify-center rounded-full border border-amber-400/80 bg-black/25 px-9 py-4 text-sm tracking-[0.14em] text-white backdrop-blur-sm transition duration-300 hover:bg-amber-400 hover:text-black"
+              >
+                RÉSERVER UN CHAUFFEUR
+              </a>
+            </div>
+            <p className="mt-8 text-[10px] tracking-[0.22em] text-white/60 md:text-xs">
+              SUD IDF EXECUTIVE TRANSPORT · SERVICE VTC PREMIUM
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <h1 className="text-4xl font-light tracking-[0.12em] text-white md:text-6xl">
-            Voiture de mariage avec chauffeur
-          </h1>
 
-          <p className="mx-auto mt-8 max-w-3xl text-base leading-8 text-neutral-400 md:text-lg">
-            Un service de voiture avec chauffeur pour accompagner les mariés
-            et leurs invités lors de cette journée exceptionnelle à Paris et
-            en Île-de-France.
-          </p>
+      <section className="border-b border-amber-500/20 bg-neutral-950 px-6 py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs uppercase tracking-[0.4em] text-amber-400">
+              Notre sélection
+            </p>
+            <h2 className="mt-5 text-3xl font-light tracking-[0.16em] text-white md:text-4xl">
+              Des véhicules d’exception pour votre mariage
+            </h2>
+            <p className="mt-7 text-base leading-8 text-neutral-400">
+              Pour accompagner votre journée avec élégance, découvrez deux
+              ambiances de notre sélection de véhicules avec chauffeur.
+            </p>
+          </div>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="/reservation"
-              className="rounded-full border border-amber-400 bg-amber-400 px-8 py-4 text-sm font-medium tracking-[0.18em] text-black transition hover:bg-transparent hover:text-amber-400"
-            >
-              RÉSERVER UN CHAUFFEUR
-            </a>
+          <div className="mt-14 grid gap-8 md:grid-cols-2">
+            <article className="group overflow-hidden rounded-3xl border border-amber-500/20 bg-black shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-700 hover:-translate-y-1 hover:border-amber-400/50">
+              <img
+                src="/mariage-mercedes-classe-s.webp"
+                alt="Mercedes noire décorée de fleurs pour un mariage devant un château"
+                className="h-[280px] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110 md:h-[360px]"
+                loading="lazy"
+              />
+              <div className="p-7">
+                <h3 className="text-xl tracking-[0.12em] text-amber-400">
+                  Mercedes – Élégance et raffinement
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-neutral-400">
+                  Une berline élégante pour accompagner les mariés et leurs
+                  proches lors des moments importants de cette journée.
+                </p>
+              </div>
+            </article>
 
-            <a
-              href="/contact"
-              className="rounded-full border border-amber-500/40 px-8 py-4 text-sm tracking-[0.18em] text-amber-400 transition hover:border-amber-400"
-            >
-              DEMANDER UN DEVIS
-            </a>
+            <article className="group overflow-hidden rounded-3xl border border-amber-500/20 bg-black shadow-[0_20px_60px_rgba(0,0,0,0.35)] transition duration-700 hover:-translate-y-1 hover:border-amber-400/50">
+              <img
+                src="/mariage-range-rover.webp"
+                alt="Range Rover noir accompagné des mariés devant un château au coucher du soleil"
+                className="h-[280px] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110 md:h-[360px]"
+                loading="lazy"
+              />
+              <div className="p-7">
+                <h3 className="text-xl tracking-[0.12em] text-amber-400">
+                  Range Rover – Présence et prestige
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-neutral-400">
+                  Un SUV au caractère affirmé pour une arrivée remarquée et un
+                  accompagnement confortable tout au long de votre événement.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -106,46 +181,65 @@ export default function VoitureMariageChauffeur() {
               [
                 "Voiture des mariés",
                 "Une voiture avec chauffeur pour accompagner les mariés entre leur domicile, la cérémonie, les lieux de réception et les différents rendez-vous de la journée.",
+                "/chauffeur-vtc-mariage",
               ],
               [
                 "Transport des invités",
                 "Organisez les déplacements de vos invités entre hôtels, cérémonie, réception et gare ou aéroport.",
+                "/reservation",
               ],
               [
                 "Cérémonie et réception",
                 "Un transport coordonné pour faciliter les déplacements entre les différents lieux de votre mariage.",
+                "/contact",
               ],
               [
                 "Mise à disposition",
                 "Un chauffeur disponible pendant plusieurs heures pour accompagner votre programme et vos déplacements.",
+                "/chauffeur-prive-mise-a-disposition",
               ],
               [
                 "Gares et aéroports",
                 "Prise en charge des mariés ou des invités depuis Paris-Orly, Paris-CDG, Beauvais et les principales gares.",
+                "/reservation",
               ],
               [
                 "Service VIP",
                 "Une prestation discrète et personnalisée pour les mariés, familles et invités souhaitant un niveau de confort premium.",
+                "/transport-vip",
               ],
-            ].map(([title, text]) => (
-              <div
+            ].map(([title, text, href]) => (
+              <a
                 key={title}
-                className="rounded-3xl border border-amber-500/20 bg-neutral-950 p-8 transition hover:-translate-y-1 hover:border-amber-400/50"
+                href={href}
+                className="group block rounded-3xl border border-amber-500/20 bg-neutral-950/90 p-8 transition duration-300 hover:-translate-y-1 hover:border-amber-400/70 hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                aria-label={`${title} – en savoir plus`}
               >
-                <h3 className="text-lg tracking-[0.12em] text-amber-400">
+                <h3 className="text-lg tracking-[0.12em] text-amber-400 transition group-hover:text-amber-300">
                   {title}
                 </h3>
 
                 <p className="mt-5 text-sm leading-7 text-neutral-400">
                   {text}
                 </p>
-              </div>
+
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-amber-300">
+                  EN SAVOIR PLUS
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-amber-500/20 bg-neutral-950 px-6 py-24">
+      <section className="relative isolate overflow-hidden border-b border-amber-500/20 bg-neutral-950 px-6 py-24">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-cover bg-center"
+          style={{ backgroundImage: "url('/mariage-range-rover.webp')" }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/80" />
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-amber-400">
