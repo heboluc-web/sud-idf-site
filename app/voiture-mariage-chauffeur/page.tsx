@@ -47,11 +47,11 @@ export default function VoitureMariageChauffeur() {
         </div>
       </nav>
 
-      <section className="relative isolate flex min-h-[680px] items-center overflow-hidden border-b border-amber-500/20 bg-black md:min-h-[780px]">
+      <section className="relative isolate flex min-h-[950px] items-center overflow-hidden border-b border-amber-500/20 bg-black md:min-h-[...">
         {/* Grande image de mariage en arrière-plan, sur toute la largeur */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat md:bg-cover transition-transform duration-[1800ms] ease-out hover:scale-[1.01]"
+         className="absolute inset-0 -z-20 bg-cover bg-[position:center_85%] bg-no-repeat transition-transform duration-[1800ms] ease-out"
           style={{ backgroundImage: "url('/mariage-mercedes-classe-s.webp')" }}
         />
         {/* Voile sombre pour conserver une excellente lisibilité du texte */}
