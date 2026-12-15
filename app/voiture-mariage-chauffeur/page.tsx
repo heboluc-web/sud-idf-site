@@ -51,7 +51,7 @@ export default function VoitureMariageChauffeur() {
         {/* Grande image de mariage en arrière-plan, sur toute la largeur */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-cover bg-[center_55%] bg-no-repeat transition-transform duration-[1800ms] ease-out hover:scale-[1.02]"
+          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat md:bg-cover transition-transform duration-[1800ms] ease-out hover:scale-[1.01]"
           style={{ backgroundImage: "url('/mariage-mercedes-classe-s.webp')" }}
         />
         {/* Voile sombre pour conserver une excellente lisibilité du texte */}
