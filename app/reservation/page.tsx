@@ -1791,6 +1791,13 @@ ${form.message || "Aucun"}`;
     const handleStripeCheckout = async (e: React.FormEvent<HTMLFormElement>) => {
 
     e.preventDefault();
+
+    // Le bouton "devis" utilise le même formulaire et ses validations,
+    // mais force l'envoi vers l'API de devis sans créer de paiement Stripe.
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    const forceDevis =
+      submitter instanceof HTMLButtonElement &&
+      submitter.dataset.action === "devis";
     // Vérification du suivi obligatoire pour le service Greeter
 if (form.greeter === "oui") {
   if (form.departIsAirport || form.arriveeIsAirport) {
@@ -1922,12 +1929,12 @@ const reservationData = {
           .replace(/[^\d.]/g, "")
       );
 
-      if (form.tripType === "aller-retour" && amountNumber <= 0) {
+      if (!forceDevis && form.tripType === "aller-retour" && amountNumber <= 0) {
         setFormError("⚠️ Le tarif aller-retour n'est pas encore calculé. Vérifiez les adresses et les horaires.");
         return;
       }
 
-          if (!Number.isFinite(amountNumber) || amountNumber <= 0) {
+          if (forceDevis || !Number.isFinite(amountNumber) || amountNumber <= 0) {
 
       // Demande de devis sans paiement :
 
@@ -2817,6 +2824,14 @@ const reservationData = {
 
             ✨ Payer en ligne en toute sécurité
 
+          </button>
+
+          <button
+            type="submit"
+            data-action="devis"
+            className="w-full flex items-center justify-center py-4 mt-3 border border-amber-400 text-amber-300 font-semibold rounded-2xl hover:bg-amber-400/10 transition-all duration-300"
+          >
+            ✉️ Envoyer ma demande de devis
           </button>
 
           {formError && (
